@@ -67,6 +67,7 @@ import { Approach } from '@/components/sections/Approach'
 import { Band } from '@/components/sections/Band'
 import { Hero } from '@/components/sections/Hero'
 import { Services } from '@/components/sections/Services'
+import { WorkSection } from "@/components/sections/WorkGrid";
 
 export default function HomePage() {
     return (
@@ -74,6 +75,7 @@ export default function HomePage() {
             <Hero />
             <About />
             <Band />
+            <WorkSection />
             <Services />
             <Approach />
         </React.Fragment>
