@@ -5,7 +5,7 @@
 
 export const site = {
     name: 'Vulterra',
-    title: 'Vulterra — Machine-learning cybersecurity',
+    title: 'Vulterra - Machine-learning cybersecurity',
     description:
         'Vulterra builds machine-learning defences that detect intrusions in real time, and monitors small-business websites so problems are fixed before they cost you.',
     url: process.env.SITE_URL ?? 'https://citrixgate.org',
