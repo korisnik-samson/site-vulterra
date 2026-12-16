@@ -1,3 +1,4 @@
+/*
 'use client'
 
 import { useState } from 'react'
@@ -56,5 +57,25 @@ export default function HomePage() {
                 Bottom — you got here with scrollToId()
             </div>
         </div>
+    )
+}
+*/
+import React from 'react'
+
+import { About } from '@/components/sections/About'
+import { Approach } from '@/components/sections/Approach'
+import { Band } from '@/components/sections/Band'
+import { Hero } from '@/components/sections/Hero'
+import { Services } from '@/components/sections/Services'
+
+export default function HomePage() {
+    return (
+        <React.Fragment>
+            <Hero />
+            <About />
+            <Band />
+            <Services />
+            <Approach />
+        </React.Fragment>
     )
 }

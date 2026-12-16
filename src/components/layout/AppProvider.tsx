@@ -91,6 +91,7 @@ export function AppProvider({ children, turnstileSiteKey }: { children: ReactNod
 
     const scrollToId = useCallback((id: string) => {
         const el = document.getElementById(id)
+
         if (!el) return
 
         window.setTimeout(() => {
