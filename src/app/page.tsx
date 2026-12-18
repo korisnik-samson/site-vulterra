@@ -21,7 +21,7 @@ export default function HomePage() {
     return (
         <div className="shell py-24">
             <Reveal gate y={14} className="rounded-card-sm bg-ink p-6 text-white">
-                Gated block — appears only after the loader finishes. ready = {String(ready)}
+                Gated block - appears only after the loader finishes. ready = {String(ready)}
             </Reveal>
 
             <div className="mt-6 flex flex-wrap gap-3">
@@ -54,7 +54,7 @@ export default function HomePage() {
             <div className="h-[60vh]" />
 
             <div id="bottom" className="rounded-card bg-accent p-10 text-2xl font-semibold text-white">
-                Bottom — you got here with scrollToId()
+                Bottom - you got here with scrollToId()
             </div>
         </div>
     )

@@ -58,7 +58,7 @@ export const about = {
     eyebrow: 'Vulterra',
     note: 'Research-driven security from Belgrade, for teams anywhere.',
     statement: [
-        { text: 'We build machine-learning defences that spot intrusions in real time — ' },
+        { text: 'We build machine-learning defences that spot intrusions in real time - ' },
         {
             text: 'so data-dependent organisations stop paying for attacks after the fact.',
             muted: true,
@@ -127,5 +127,5 @@ export const contact = {
     submit: 'Send message',
     sending: 'Sending…',
     successTitle: 'Message received',
-    successText: "Thanks for reaching out — we'll be in touch shortly.",
+    successText: "Thanks for reaching out - we'll be in touch shortly.",
 }

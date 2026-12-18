@@ -1,0 +1,58 @@
+# Run ONE of:
+#   docker compose --profile tunnel up -d   # Cloudflare Tunnel, no open ports at home (recommended)
+#   docker compose --profile direct up -d   # Caddy with automatic HTTPS, needs ports 80/443 forwarded
+
+services:
+    web:
+        image: ${IMAGE:-vulterra-web}:${TAG:-latest}
+        build: .
+        restart: unless-stopped
+        env_file: .env.app
+        read_only: true
+        tmpfs:
+            - /tmp
+        volumes:
+            - next-cache:/app/.next/cache
+        security_opt:
+            - no-new-privileges:true
+        cap_drop:
+            - ALL
+        networks: [ edge ]
+        # No published ports: only cloudflared or caddy can reach it.
+
+    cloudflared:
+        image: cloudflare/cloudflared:latest
+        profiles: [ tunnel ]
+        command: tunnel --no-autoupdate run
+        environment:
+            TUNNEL_TOKEN: ${CLOUDFLARE_TUNNEL_TOKEN}
+        restart: unless-stopped
+        depends_on: [ web ]
+        security_opt:
+            - no-new-privileges:true
+        networks: [ edge ]
+
+    caddy:
+        image: caddy:2-alpine
+        profiles: [ direct ]
+        restart: unless-stopped
+        ports:
+            - "80:80"
+            - "443:443"
+            - "443:443/udp"
+        environment:
+            SITE_DOMAIN: ${SITE_DOMAIN}
+        volumes:
+            - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+            - caddy-data:/data
+            - caddy-config:/config
+        depends_on: [ web ]
+        networks: [ edge ]
+
+volumes:
+    next-cache:
+    caddy-data:
+    caddy-config:
+
+networks:
+    edge:

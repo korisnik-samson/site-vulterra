@@ -15,7 +15,7 @@ export function WorkCards() {
                         <article className="work__card">
                             <div className="work__meta">
                                 <span>
-                                    {w.category} — {w.status}
+                                    {w.category} - {w.status}
                                 </span>
                                 <span className="work__badge">
                                     <ArrowUpRight />

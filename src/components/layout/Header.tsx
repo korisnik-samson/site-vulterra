@@ -16,7 +16,7 @@ export function Header() {
     return (
         <Reveal as="header" className="hdr" y={-14} delay={150} duration={700} ease="a" gate>
             <div className="shell hdr__in">
-                <button className="brand" onClick={() => navigate('home')} aria-label={`${site.name} — home`}>
+                <button className="brand" onClick={() => navigate('home')} aria-label={`${site.name} - home`}>
                     <span className="hs">
                         <Wordmark className="brand__logo"/>
                     </span>

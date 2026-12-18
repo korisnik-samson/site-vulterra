@@ -29,7 +29,7 @@ export async function sendContactEmail({ name, email, message }: Message) {
     const safeName = name.replace(/[\r\n]+/g, ' ')
 
     if (!t) {
-        console.info('[contact] SMTP not configured — message from %s <%s>:\n%s', safeName, email, message)
+        console.info('[contact] SMTP not configured - message from %s <%s>:\n%s', safeName, email, message)
         return
     }
     
