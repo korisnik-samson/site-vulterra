@@ -8,6 +8,10 @@ services:
         build: .
         restart: unless-stopped
         env_file: .env.app
+        # Due to deployment and cloudflare tunnel using another vm (pi-manager),
+        # we need to bind to localhost so that only cloudflared can reach it. (issue #1 exposiong ports to the internet)
+        ports:
+            - "${WEB_BIND:-127.0.0.1}:3100:3000"
         read_only: true
         tmpfs:
             - /tmp
